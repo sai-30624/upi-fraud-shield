@@ -1,0 +1,100 @@
+{
+  "best_model": "Gradient Boosting",
+  "comparison": [
+    {
+      "model": "Logistic Regression",
+      "val_pr_auc": 0.8462,
+      "test_pr_auc": 0.8788,
+      "test_roc_auc": 0.996,
+      "test_recall_at_0.5pct_fpr": 0.8926,
+      "train_seconds": 0.4
+    },
+    {
+      "model": "Random Forest",
+      "val_pr_auc": 0.978,
+      "test_pr_auc": 0.9606,
+      "test_roc_auc": 0.9928,
+      "test_recall_at_0.5pct_fpr": 0.9587,
+      "train_seconds": 12.6
+    },
+    {
+      "model": "Gradient Boosting",
+      "val_pr_auc": 0.9843,
+      "test_pr_auc": 0.9594,
+      "test_roc_auc": 0.9977,
+      "test_recall_at_0.5pct_fpr": 0.9504,
+      "train_seconds": 1.7
+    },
+    {
+      "model": "Gradient Boosting + Isolation Forest",
+      "val_pr_auc": 0.8479,
+      "test_pr_auc": 0.8615,
+      "test_roc_auc": 0.9553,
+      "test_recall_at_0.5pct_fpr": 0.9091,
+      "train_seconds": 2.0
+    }
+  ],
+  "business": {
+    "thresholds": {
+      "block": 0.0097,
+      "step_up": 0.0014
+    },
+    "test_transactions": 34389,
+    "test_frauds": 242,
+    "fraud_blocked_pct": 93.4,
+    "fraud_blocked_or_verified_pct": 94.6,
+    "genuine_blocked_pct": 0.079,
+    "genuine_asked_to_verify_pct": 0.2,
+    "fraud_amount_total_inr": 4032576,
+    "fraud_amount_stopped_inr": 3842487,
+    "alert_precision_block_pct": 89.3,
+    "fraud_amount_stopped_pct": 95.3
+  },
+  "by_fraud_type": [
+    {
+      "type": "collect_scam",
+      "frauds": 37,
+      "caught_rate": 100.0
+    },
+    {
+      "type": "impersonation",
+      "frauds": 14,
+      "caught_rate": 21.4
+    },
+    {
+      "type": "qr_scam",
+      "frauds": 21,
+      "caught_rate": 100.0
+    },
+    {
+      "type": "takeover",
+      "frauds": 53,
+      "caught_rate": 96.2
+    },
+    {
+      "type": "test_then_drain",
+      "frauds": 117,
+      "caught_rate": 100.0
+    }
+  ],
+  "signal_importance": {
+    "pin": 0.3941,
+    "new_payee": 0.3116,
+    "velocity": 0.1224,
+    "amount": 0.1003,
+    "txn_type": 0.0776,
+    "mule_receiver": 0.0657,
+    "new_device": 0.0463,
+    "receiver_age": 0.0323,
+    "timing": 0.0025,
+    "location": 0.0013
+  },
+  "latency_ms_predict_and_explain": 7.8,
+  "data": {
+    "transactions": 171523,
+    "fraud_rate_pct": 0.56,
+    "train": 120139,
+    "validation": 16995,
+    "test": 34389
+  }
+}
